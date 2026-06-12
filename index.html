@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>CHN White Book: School Nursing – Complete PHN Module</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <style>
+        .transition-all { transition: all 0.3s ease; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #1d4ed8; border-radius: 8px; }
+        .recall-mode .reveal-text {
+            background-color: #cbd5e1;
+            color: transparent;
+            border-radius: 0.375rem;
+            padding: 0 0.25rem;
+            cursor: pointer;
+            transition: background-color 0.2s, color 0.2s;
+            box-shadow: inset 0 0 0 1px #94a3b8;
+        }
+        .recall-mode .reveal-text:hover,
+        .recall-mode .reveal-text.revealed {
+            background-color: #fde047;
+            color: #1e293b;
+            box-shadow: none;
+        }
+        .content-section { animation: fade 0.3s ease; }
+        @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        .locked-section { opacity: 0.5; cursor: not-allowed; pointer-events: none; }
+        .quiz-feedback-correct { background-color: #dcfce7; border-left: 4px solid #22c55e; }
+        .quiz-feedback-wrong { background-color: #fee2e2; border-left: 4px solid #ef4444; }
+        .nav-btn.active { background-color: #dbeafe; color: #1e3a8a; border-right: 4px solid #2563eb; }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: { extend: { colors: { sn: { light: '#dbeafe', DEFAULT: '#2563eb', dark: '#1e3a8a' } } } }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 h-screen flex flex-col md:flex-row font-sans text-slate-800 overflow-hidden">
+
+    <!-- Mobile Header -->
+    <div class="md:hidden bg-sn-dark text-white p-4 flex justify-between items-center shadow-md z-30 shrink-0">
+        <button onclick="toggleMobileMenu()" class="text-white focus:outline-none z-40"><i class="fa-solid fa-bars text-2xl"></i></button>
+        <h1 class="font-bold text-lg absolute left-1/2 transform -translate-x-1/2 pointer-events-none"><i class="fa-solid fa-school mr-2"></i> School Nursing</h1>
+        <div class="w-8"></div>
+    </div>
+
+    <!-- Sidebar -->
+    <nav id="sidebar" class="hidden md:flex flex-col w-full md:w-80 bg-white shadow-2xl h-full absolute md:relative z-30 transition-all duration-300 shrink-0 border-r border-slate-200 overflow-y-auto">
+        <div class="p-6 bg-gradient-to-br from-sn-dark to-sn text-white hidden md:block shrink-0">
+            <h1 class="font-black text-2xl tracking-wide"><i class="fa-solid fa-school text-sn-light mr-2"></i> School Nursing</h1>
+            <p class="text-sm text-slate-300 mt-1">CHN White Book · DepEd Health & Nutrition Center</p>
+        </div>
+        <div class="flex-1 py-4">
+            <ul class="space-y-1 text-sm font-medium">
+                <li><button onclick="showSection('home')" id="btn-home" class="nav-btn w-full text-left px-6 py-3 hover:bg-slate-50 transition-colors"><i class="fa-solid fa-house w-6 nav-icon"></i><i class="fa-solid fa-lock w-6 hidden text-slate-400"></i> Home / Start</button></li>
+                <li><button onclick="showSection('intro')" id="btn-intro" class="nav-btn w-full text-left px-6 py-3 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-book-open w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> 1. Overview & Objectives</button></li>
+                <li><button onclick="showSection('functions')" id="btn-functions" class="nav-btn w-full text-left px-6 py-3 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-list-check w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> 2. Duties & Health Services</button></li>
+                <li><button onclick="showSection('assessment')" id="btn-assessment" class="nav-btn w-full text-left px-6 py-3 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-stethoscope w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> 3. Health Assessment & Screening</button></li>
+                <li><button onclick="showSection('programs')" id="btn-programs" class="nav-btn w-full text-left px-6 py-3 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-people-arrows w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> 4. Programs & Community Linkages</button></li>
+                <li><button onclick="showSection('phnrole')" id="btn-phnrole" class="nav-btn w-full text-left px-6 py-3 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-user-nurse w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> 5. Legal Bases & PHN Role</button></li>
+                <li><button onclick="showSection('mnemonics')" id="btn-mnemonics" class="nav-btn w-full text-left px-6 py-3 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-brain w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> 6. Mnemonic Appendix</button></li>
+                <li><button onclick="showSection('final_quiz_sec')" id="btn-final_quiz_sec" class="nav-btn w-full text-left px-6 py-3 hover:bg-slate-50 transition-colors border-t border-slate-200 mt-2 locked-section"><i class="fa-solid fa-graduation-cap w-6 text-amber-500 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> Final 50‑Item Exam</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-1 h-full overflow-y-auto bg-slate-100 relative w-full">
+        <div class="fixed top-16 md:top-4 right-4 md:right-8 z-40 flex items-center bg-white/90 backdrop-blur px-4 py-3 rounded-full shadow-lg border border-slate-200 cursor-pointer hover:bg-slate-50" onclick="toggleRecallMode()">
+            <span class="mr-3 text-sm font-bold text-slate-700 hidden md:inline"><i class="fa-solid fa-brain text-sn mr-1"></i> Active Recall</span>
+            <span class="mr-3 text-sm font-bold text-slate-700 md:hidden"><i class="fa-solid fa-brain text-sn"></i></span>
+            <button id="recall-toggle" class="w-12 h-6 bg-slate-300 rounded-full relative transition-colors duration-300 focus:outline-none shadow-inner pointer-events-none">
+                <div id="recall-knob" class="w-5 h-5 bg-white rounded-full absolute top-0.5 left-0.5 transition-transform duration-300 shadow"></div>
+            </button>
+        </div>
+
+        <div class="p-4 md:p-8 max-w-6xl mx-auto pb-32">
+            <!-- HOME -->
+            <section id="home" class="content-section flex flex-col items-center justify-center min-h-[80vh] text-center block">
+                <div class="bg-gradient-to-br from-slate-800 to-sn-dark text-white rounded-3xl shadow-2xl p-10 md:p-16 w-full relative overflow-hidden">
+                    <div class="absolute top-0 right-0 -mt-10 -mr-10 text-white opacity-5"><i class="fa-solid fa-school text-[20rem]"></i></div>
+                    <div class="relative z-10">
+                        <div class="bg-white/10 backdrop-blur-sm inline-block p-4 rounded-full text-sn-light mb-6"><i class="fa-solid fa-user-graduate text-5xl"></i></div>
+                        <h3 class="text-xl font-bold text-slate-300 mb-2 uppercase">CHN White Book · DepEd Health & Nutrition Center</h3>
+                        <h1 class="text-4xl md:text-6xl font-black leading-tight drop-shadow-md">School Nursing<br>in the Philippines</h1>
+                        <p class="text-lg max-w-2xl mx-auto mt-6 text-slate-200">Public health nursing in school settings – promoting health, preventing illness, and ensuring educational success through comprehensive school health services.</p>
+                        <button onclick="unlockFirstSection()" class="mt-10 bg-slate-600 hover:bg-slate-500 text-white font-black py-4 px-12 rounded-full shadow-xl transition-transform hover:scale-105 text-lg flex items-center mx-auto">Begin Module <i class="fa-solid fa-arrow-right ml-3"></i></button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 1: Overview & Objectives -->
+            <section id="intro" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-sn pb-3"><i class="fa-solid fa-book-open text-sn mr-4"></i> School Nursing: Overview & Objectives</h2>
+                    <div class="bg-sn-light/20 border-l-4 border-sn p-4 rounded-r mb-6">
+                        <strong>School nursing</strong> is a type of public health nursing that focuses on the promotion of health and wellness of pupils/students, teaching and non‑teaching personnel. School nurses are frontline providers of health and nutrition programs in schools (CHN White Book, Chapter IV).
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-5">
+                        <div><h3 class="font-bold text-lg">General Objective</h3><p>Promote and maintain the health of the school populace by providing comprehensive and quality nursing care.</p><h3 class="font-bold text-lg mt-3">Specific Objectives</h3><ul class="list-disc pl-5"><li>Provide quality nursing service</li><li>Create awareness on promotive/preventive health</li><li>Encourage standard functional facilities</li><li>Opportunities for continuing education</li><li>Conduct research</li><li>Establish linkages with government/NGOs</li></ul></div>
+                        <div class="bg-slate-50 p-4 rounded-xl"><h3 class="font-bold">Key Philosophy</h3><p>"Academic performance of pupils and instructional outcomes are also determined by the quality of health of the school population and the community they come from."</p><h3 class="font-bold mt-3">School Nurse Definition</h3><p>School nurses in public schools are also called public health nurses. They are employed by the government (DepEd or DOH) and function as PHNs in the school setting.</p></div>
+                    </div>
+                    <button onclick="openQuiz('intro')" class="mt-8 w-full bg-sn text-white font-black py-4 rounded-xl shadow-md hover:bg-sn-dark transition-colors text-lg"><i class="fa-solid fa-list-check mr-3"></i> Take 10-Item Quiz (Unlocks next section)</button>
+                </div>
+            </section>
+
+            <!-- Section 2: Duties & Health Services -->
+            <section id="functions" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-sn pb-3"><i class="fa-solid fa-list-check text-sn mr-4"></i> Duties & Health Services Provided by School Nurses</h2>
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li>Health advocacy</li>
+                        <li>Health and nutrition assessment including vision/hearing screening</li>
+                        <li>Supervision of health and safety of school plant</li>
+                        <li>Treatment of common ailments and emergency cases</li>
+                        <li>Referrals and follow‑up of pupils and personnel</li>
+                        <li>Home visits</li>
+                        <li>Community outreach – assemblies, organizing school‑community health councils</li>
+                        <li>Recording and reporting of accomplishments</li>
+                        <li>Monitoring and evaluation of programs and projects</li>
+                    </ul>
+                    <div class="bg-amber-50 p-3 rounded-lg mt-4"><strong>Skills needed:</strong> Assessment & screening, health counselling, social mobilization, oral/written communication, basic management, life skills.</div>
+                    <button onclick="openQuiz('functions')" class="mt-8 w-full bg-sn text-white font-black py-4 rounded-xl shadow-md hover:bg-sn-dark transition-colors text-lg"><i class="fa-solid fa-list-check mr-3"></i> Take 10-Item Quiz (Unlocks next section)</button>
+                </div>
+            </section>
+
+            <!-- Section 3: Health Assessment & Screening -->
+            <section id="assessment" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-sn pb-3"><i class="fa-solid fa-stethoscope text-sn mr-4"></i> Health Assessment & Screening Procedures</h2>
+                    <div class="grid md:grid-cols-2 gap-5">
+                        <div><h3 class="font-bold">Health Assessment Components</h3><ul class="list-disc pl-5"><li>Interview & history taking</li><li>Nutritional assessment (height, weight, BMI)</li><li>Vision acuity test (Snellen chart)</li><li>Hearing test (whisper, tuning fork, otoscope)</li><li>Physical examination (inspection, palpation, percussion, auscultation)</li><li>Vital signs</li><li>General physical/mental condition appraisal</li></ul></div>
+                        <div><h3 class="font-bold">Vision & Hearing Guidelines</h3><ul class="list-disc pl-5"><li>Visual acuity 20/20 is ideal. Refer if 20/40 or poorer.</li><li>Early detection prevents childhood blindness and hearing loss.</li><li>Rapid classroom inspection: done monthly or during epidemics.</li><li>Height & weight: at beginning and end of school year. BMI for ≥10 years old.</li></ul></div>
+                    </div>
+                    <div class="bg-slate-100 p-3 rounded-lg mt-3"><strong>Deworming:</strong> Pre‑requisite before feeding programs. Parental consent required. Given to children with below‑normal nutritional status for 120 feeding days.</div>
+                    <button onclick="openQuiz('assessment')" class="mt-8 w-full bg-sn text-white font-black py-4 rounded-xl shadow-md hover:bg-sn-dark transition-colors text-lg"><i class="fa-solid fa-list-check mr-3"></i> Take 10-Item Quiz (Unlocks next section)</button>
+                </div>
+            </section>
+
+            <!-- Section 4: Programs & Community Linkages -->
+            <section id="programs" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-sn pb-3"><i class="fa-solid fa-people-arrows text-sn mr-4"></i> School Health Programs & Community Linkages</h2>
+                    <div class="grid md:grid-cols-2 gap-5">
+                        <div><h3 class="font-bold">School‑Community Health Council</h3><ul class="list-disc pl-5"><li>Organized by school nurse</li><li>Members: school and community representatives</li><li>Elect officers, put up one community project per term</li><li>Conduct school‑community assemblies to interpret health problems/programs</li></ul><h3 class="font-bold mt-3">Data Bank (School Health Records)</h3><ul><li>Treatments, health assessment reports, nutritional status, Form 86 (personnel), emergency records, referrals, inventory, action plan, performance contract</li></ul></div>
+                        <div><h3 class="font-bold">School Plant Inspection</h3><ul class="list-disc pl-5"><li>Classroom size, lighting, ventilation, seat arrangement</li><li>Toilets, water supply, school canteen sanitation</li><li>Safety and nutritional value of foods served</li></ul><h3 class="font-bold mt-3">Home Visitation</h3><ul><li>For cases: parents afraid of procedures, re‑infection, communicable diseases, frequent absences due to sickness, malnutrition</li><li>Tactful, respectful, persistent approach</li></ul></div>
+                    </div>
+                    <div class="bg-green-50 p-3 rounded-lg mt-3"><strong>Clinic Teacher:</strong> Assigned when school nurse is not enough. Trained by school nurse. Administers first aid, keeps medicine cabinet, reports emergencies.</div>
+                    <button onclick="openQuiz('programs')" class="mt-8 w-full bg-sn text-white font-black py-4 rounded-xl shadow-md hover:bg-sn-dark transition-colors text-lg"><i class="fa-solid fa-list-check mr-3"></i> Take 10-Item Quiz (Unlocks next section)</button>
+                </div>
+            </section>
+
+            <!-- Section 5: Legal Bases & PHN Role -->
+            <section id="phnrole" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-sn pb-3"><i class="fa-solid fa-user-nurse text-sn mr-4"></i> Legal Bases & PHN Role in School Nursing</h2>
+                    <div class="grid md:grid-cols-2 gap-5">
+                        <div><h3 class="font-bold">Key Legal Bases</h3><ul class="list-disc pl-5 text-sm"><li>PD 603 – Child and Youth Welfare Code</li><li>1987 Constitution – health as a right</li><li>RA 124 – School clinics mandatory</li><li>RA 1082 & 1891 – Rural Health Act</li><li>RA 2620 – Nationalization of Medical/Dental Services</li><li>LOI 764 – School Health Guardian Program</li><li>RA 7624 – Drug prevention in curriculum</li><li>RA 7277 – Magna Carta for Disabled Persons</li></ul></div>
+                        <div><h3 class="font-bold">PHN Specific Roles</h3><ul class="list-disc pl-5"><li>Conducts health & nutrition survey</li><li>Establishes functional school clinic</li><li>Performs health assessment & screening</li><li>Refers and follows up cases</li><li>Provides health counselling</li><li>Organizes School‑Community Health Council</li><li>Controls communicable diseases (exclusion, immunization)</li><li>Maintains accurate health records (data bank)</li><li>Does rapid classroom inspection and home visits</li></ul></div>
+                    </div>
+                    <div class="bg-sn-light p-3 rounded-lg mt-3"><i class="fa-regular fa-building"></i> The school nurse is a public health nurse – functions as health advocate, educator, organizer, and primary care provider within the school setting.</div>
+                    <button onclick="openQuiz('phnrole')" class="mt-8 w-full bg-sn text-white font-black py-4 rounded-xl shadow-md hover:bg-sn-dark transition-colors text-lg"><i class="fa-solid fa-list-check mr-3"></i> Take 10-Item Quiz (Unlocks next section)</button>
+                </div>
+            </section>
+
+            <!-- Section 6: Mnemonics -->
+            <section id="mnemonics" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-sn pb-3"><i class="fa-solid fa-brain text-sn mr-4"></i> Mnemonic Appendix</h2>
+                    <div class="overflow-x-auto rounded-xl border">
+                        <table class="w-full text-left text-sm md:text-base"><thead class="bg-sn-dark text-white"><tr><th class="p-3">Topic</th><th class="p-3">Mnemonic</th><th class="p-3">Meaning</th></tr></thead>
+                        <tbody><tr><td class="p-3 font-semibold">School nurse duties (9)</td><td class="font-black">H A S T R H C M</td><td class="reveal-text">Health advocacy, Assessment, Supervision of plant, Treatment, Referrals, Home visits, Community outreach, Recording, Monitoring/evaluation</td></tr>
+                        <tr class="bg-slate-50"><td class="p-3 font-semibold">Health assessment components</td><td class="font-black">I N V H P V</td><td class="reveal-text">Interview, Nutrition (Ht/Wt), Vision, Hearing, Physical exam, Vital signs</td></tr>
+                        <tr><td class="p-3 font-semibold">Cases needing home visitation</td><td class="font-black">P R C A M</td><td class="reveal-text">Parents afraid, Re‑infection, Communicable disease, Absenteeism (frequent), Malnutrition</td></tr>
+                        <tr class="bg-slate-50"><td class="p-3 font-semibold">Legal bases (key laws)</td><td class="font-black">C C R R L R</td><td class="reveal-text">Child & Youth Code, Constitution, RA 124 (clinic), RA 1082 (Rural Health), LOI 764 (Guardian), RA 7277 (PWDs)</td></tr>
+                        <tr><td class="p-3 font-semibold">Skills needed (school nurse)</td><td class="font-black">A C S O B L</td><td class="reveal-text">Assessment, Counselling, Social mobilization, Oral/written communication, Basic management, Life skills</td></tr>
+                        </tbody>
+                    </table>
+                    <button onclick="openQuiz('final_quiz')" class="mt-8 w-full bg-amber-500 text-slate-900 font-black py-4 rounded-xl shadow-md hover:bg-amber-400 text-lg"><i class="fa-solid fa-graduation-cap mr-3"></i> Take Final 50‑Item Exam</button>
+                </div>
+            </section>
+
+            <!-- Final Quiz Section -->
+            <section id="final_quiz_sec" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-8 text-center min-h-[60vh] flex flex-col justify-center items-center">
+                    <i class="fa-solid fa-graduation-cap text-8xl text-amber-400 mb-6"></i>
+                    <h2 class="text-4xl font-black text-slate-800 mb-4">Final 50‑Item Exam</h2>
+                    <p class="text-lg text-slate-600 mb-8">Comprehensive test on School Nursing – objectives, duties, assessment, programs, legal bases. 75% required to pass.</p>
+                    <button onclick="openQuiz('final_quiz')" class="w-full max-w-md bg-sn-dark text-white font-black py-4 rounded-xl shadow-md hover:bg-sn text-xl">Start Final Exam</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Quiz Modal -->
+    <div id="quiz-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-slate-900/80 backdrop-blur-sm p-4">
+        <div class="bg-white w-full max-w-3xl rounded-2xl shadow-2xl p-6 md:p-8 relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeQuiz()" class="absolute top-4 right-4 text-slate-400 hover:text-red-500"><i class="fa-solid fa-xmark text-2xl"></i></button>
+            <h2 id="quiz-title" class="text-3xl font-black text-slate-800 mb-2"></h2>
+            <p class="text-slate-600 mb-6 font-medium border-b pb-4">Score ≥75% to unlock next section.</p>
+            <div id="quiz-questions-container" class="space-y-4"></div>
+            <button id="quiz-submit-btn" onclick="submitQuiz()" class="mt-8 w-full bg-sn text-white font-bold py-4 rounded-xl shadow-lg text-lg">Submit Answers</button>
+            <div id="quiz-result-container" class="hidden mt-6 p-4 rounded-xl bg-slate-100 border"></div>
+        </div>
+    </div>
+
+    <script>
+        let unlockedSections = ['home'];
+        // ========== 10-QUESTION QUIZZES (based on CHN White Book Chapter IV) ==========
+        const quizzes = {
+            intro: { title: 'Quiz 1: School Nursing Overview & Objectives (10 items)', next: 'functions', questions: [
+                { q: "School nursing in the Philippines is a type of:", options: ["Public health nursing", "Industrial nursing", "Private duty nursing", "Surgical nursing"], ans: 0 },
+                { q: "Which agency is mandated to safeguard the health of the total school population?", options: ["Health and Nutrition Center (HNC) of DepEd", "DOH", "DILG", "DSWD"], ans: 0 },
+                { q: "The primary role of the school nurse is to:", options: ["Support student learning by ensuring unmet health needs are addressed", "Replace teachers", "Build school buildings", "Drive school buses"], ans: 0 },
+                { q: "School nurses in public schools are also called:", options: ["Public health nurses", "Industrial nurses", "Private nurses", "Military nurses"], ans: 0 },
+                { q: "Which of the following is a general objective of school nursing?", options: ["Promote and maintain health of school populace through comprehensive nursing care", "Only treat emergencies", "Only administer vaccines", "Only clean classrooms"], ans: 0 },
+                { q: "School nursing is based on the philosophy that:", options: ["Academic performance is determined by quality of health of school population", "Health has no effect on learning", "Only teachers determine performance", "Nurses are not needed in schools"], ans: 0 },
+                { q: "Which of the following is a specific objective of school nursing?", options: ["Establish linkages with government and NGOs", "Increase school fees", "Reduce number of teachers", "Build more hospitals"], ans: 0 },
+                { q: "The school nurse should provide opportunities for:", options: ["Continuing education and training for nursing personnel", "Only medical students", "Only parents", "Only janitors"], ans: 0 },
+                { q: "School nursing focuses on issues such as:", options: ["Prevention of teenage pregnancy, STI, malnutrition, communicable diseases", "Only dental care", "Only sports injuries", "Only library services"], ans: 0 },
+                { q: "Who is the frontline in the provision of health and nutrition programs in the school?", options: ["School nurse", "Janitor", "Security guard", "Principal only"], ans: 0 }
+            ] },
+            functions: { title: 'Quiz 2: Duties & Health Services (10 items)', next: 'assessment', questions: [
+                { q: "Which of the following is NOT a duty of the school nurse?", options: ["Performing major surgery", "Health advocacy", "Home visits", "Referral and follow-up"], ans: 0 },
+                { q: "One of the duties of the school nurse is:", options: ["Supervision of health and safety of school plant", "Teaching mathematics", "Bus driving", "Cooking"], ans: 0 },
+                { q: "Skills needed by school nurses include all EXCEPT:", options: ["Surgical specialization", "Assessment and screening", "Health counselling", "Social mobilization"], ans: 0 },
+                { q: "Recording and reporting of accomplishments is the responsibility of:", options: ["School nurse", "Students", "Parents", "PTA"], ans: 0 },
+                { q: "Community outreach activities include:", options: ["Organizing school-community health councils", "Only classroom lectures", "Only laboratory tests", "Only sports"], ans: 0 },
+                { q: "The school nurse should be skilled in:", options: ["Basic management and life skills", "Car repair", "Farming", "Construction"], ans: 0 },
+                { q: "Which of the following is a duty related to the school plant?", options: ["Supervision of health and safety of the school plant", "Budget preparation for teachers", "Curriculum development", "Student discipline"], ans: 0 },
+                { q: "Treatment of common ailments and attendance to emergency cases is performed by:", options: ["School nurse", "School principal only", "Security guard", "Canteen staff"], ans: 0 },
+                { q: "Home visits by the school nurse are done for:", options: ["Follow-up of pupils with health problems", "Collecting tuition fees", "Selling products", "Cleaning houses"], ans: 0 },
+                { q: "Which skill is essential for school nurses to empower students?", options: ["Health counselling", "Carpentry", "Electrical wiring", "Plumbing"], ans: 0 }
+            ] },
+            assessment: { title: 'Quiz 3: Health Assessment & Screening (10 items)', next: 'programs', questions: [
+                { q: "Health assessment of school children should be done:", options: ["Once a year and as needed", "Every week", "Only at enrollment", "Never"], ans: 0 },
+                { q: "Which of the following is part of nutritional assessment?", options: ["Height and weight measurement, BMI", "Blood typing", "Urinalysis", "Chest x-ray"], ans: 0 },
+                { q: "For children 10 years and above, nutritional status is determined using:", options: ["Body Mass Index (BMI)", "Weight-for-age only", "Height-for-age only", "Mid-upper arm circumference"], ans: 0 },
+                { q: "A child with visual acuity of 20/40 should be:", options: ["Referred for further examination", "Ignored", "Given eyeglasses immediately by nurse", "Excused from school"], ans: 0 },
+                { q: "Rapid classroom inspection is done:", options: ["After holidays and between assessments, but not more than once a month", "Every day", "Only during epidemics", "Only at the end of the year"], ans: 0 },
+                { q: "Deworming is a pre-requisite before:", options: ["Feeding programs", "Sports activities", "Examinations", "Graduation"], ans: 0 },
+                { q: "Parental consent is required for:", options: ["Deworming", "Height measurement", "Weight measurement", "Vision screening"], ans: 0 },
+                { q: "The school nurse uses a Snellen chart to test:", options: ["Visual acuity", "Hearing", "Lung function", "Heart rate"], ans: 0 },
+                { q: "Which procedure detects hearing difficulties early?", options: ["Whisper test, tuning fork, otoscope", "Blood pressure measurement", "Chest auscultation", "Abdominal palpation"], ans: 0 },
+                { q: "The four methods of physical examination are:", options: ["Inspection, palpation, percussion, auscultation", "Incision, drainage, suturing, dressing", "Interview, referral, discharge, follow-up", "Vaccination, medication, surgery, rehabilitation"], ans: 0 }
+            ] },
+            programs: { title: 'Quiz 4: Programs & Community Linkages (10 items)', next: 'phnrole', questions: [
+                { q: "The School-Community Health Council is organized by:", options: ["School nurse", "Barangay captain", "Mayor", "Principal alone"], ans: 0 },
+                { q: "The clinic teacher is assigned when:", options: ["School nurse is not enough", "There are too many students", "Budget is high", "Principal requests"], ans: 0 },
+                { q: "The clinic teacher should be trained by:", options: ["School nurse", "Doctor", "Dentist", "Sanitary inspector"], ans: 0 },
+                { q: "Home visitation is necessary for pupils who:", options: ["Are absent frequently due to sickness", "Have perfect attendance", "Are honor students", "Have new shoes"], ans: 0 },
+                { q: "Which of the following is part of the school health data bank?", options: ["Health assessment report, Form 86, records of emergency cases", "Teacher salaries", "Student grades only", "Building blueprints"], ans: 0 },
+                { q: "School plant inspection includes checking:", options: ["Lighting, ventilation, toilet facilities, canteen sanitation", "Only classroom size", "Only playground", "Only library books"], ans: 0 },
+                { q: "The school nurse should ensure that school canteen foods are:", options: ["Safe and nutritious", "Expensive", "Imported", "Only junk food"], ans: 0 },
+                { q: "Rapid classroom inspection aims to detect:", options: ["Communicable diseases and new ailments", "Missing teeth only", "Hair color", "Shoe size"], ans: 0 },
+                { q: "During home visitation, the school nurse should be:", options: ["Tactful, respectful, and persistent", "Authoritative and demanding", "Indifferent", "Aggressive"], ans: 0 },
+                { q: "Which of the following is a responsibility of the clinic teacher?", options: ["Administers simple remedies and first aid", "Performs surgery", "Teaches algebra", "Drives school bus"], ans: 0 }
+            ] },
+            phnrole: { title: 'Quiz 5: Legal Bases & PHN Role (10 items)', next: 'mnemonics', questions: [
+                { q: "Which law mandates that all schools provide school clinics?", options: ["RA 124", "PD 603", "RA 1082", "LOI 764"], ans: 0 },
+                { q: "PD 603 is also known as:", options: ["Child and Youth Welfare Code", "Magna Carta for Public Health Workers", "Local Government Code", "Nursing Act"], ans: 0 },
+                { q: "The School Health Guardian Program was created under:", options: ["LOI 764", "RA 7160", "RA 9173", "EO 51"], ans: 0 },
+                { q: "Which law integrates drug prevention education in the school curriculum?", options: ["RA 7624", "RA 124", "RA 1082", "RA 7277"], ans: 0 },
+                { q: "The school nurse's role in communicable disease control includes:", options: ["Exclusion of infected pupils, notification, immunization encouragement", "Only isolation", "Only treatment", "No role"], ans: 0 },
+                { q: "Under the legal bases, the State shall provide free medical care to paupers under which provision?", options: ["1987 Constitution Article XIII Section 11", "PD 603", "RA 1082", "LOI 949"], ans: 0 },
+                { q: "The Magna Carta for Disabled Persons (RA 7277) supports:", options: ["Community-Based Rehabilitation for PWDs including school children", "Only hospital care", "Only surgery", "Only medicine donation"], ans: 0 },
+                { q: "The school nurse should maintain a data bank that includes:", options: ["Form 86 of teaching and non-teaching personnel", "Only student names", "Only budget", "Only building plans"], ans: 0 },
+                { q: "Under RA 2620, what was nationalized?", options: ["Medical and Dental Services of Bureau of Public Schools", "School clinics", "School feeding", "School buses"], ans: 0 },
+                { q: "The school nurse acts as a resource person on health and nutrition activities for:", options: ["Teachers, pupils, and parents", "Only doctors", "Only politicians", "Only foreign visitors"], ans: 0 }
+            ] }
+        };
+
+        // Build final 50-item exam (10 from each of 5 sections)
+        let finalQuestions = [];
+        for(let sec of ['intro','functions','assessment','programs','phnrole']) {
+            finalQuestions = finalQuestions.concat(quizzes[sec].questions.slice(0,10));
+        }
+        while(finalQuestions.length < 50) finalQuestions.push({ q: "Which of the following is a duty of the school nurse?", options: ["Health advocacy", "Building repair", "Teaching science", "Cooking meals"], ans: 0 });
+        quizzes['final_quiz'] = { title: 'Final 50‑Item Exam: School Nursing Mastery', next: null, questions: finalQuestions };
+
+        let currentQuiz = null;
+        function unlockFirstSection() { if(!unlockedSections.includes('intro')) { unlockedSections.push('intro'); updateSidebarUI(); } showSection('intro'); }
+        function showSection(id) {
+            if(!unlockedSections.includes(id) && id !== 'home') { alert("You must pass the previous section quiz (≥75%) to unlock this content."); return; }
+            document.querySelectorAll('.content-section').forEach(el => el.classList.add('hidden'));
+            document.getElementById(id)?.classList.remove('hidden');
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            const activeBtn = document.getElementById('btn-'+id);
+            if(activeBtn) activeBtn.classList.add('active');
+            if(window.innerWidth < 768) document.getElementById('sidebar')?.classList.add('hidden');
+            document.querySelector('main').scrollTop = 0;
+        }
+        function updateSidebarUI() {
+            const all = ['home','intro','functions','assessment','programs','phnrole','mnemonics','final_quiz_sec'];
+            all.forEach(sec => {
+                const btn = document.getElementById('btn-'+sec);
+                if(!btn) return;
+                const lockIcon = btn.querySelector('.fa-lock'), mainIcon = btn.querySelector('.nav-icon');
+                if(unlockedSections.includes(sec) || sec==='home') {
+                    btn.classList.remove('locked-section');
+                    if(lockIcon) lockIcon.classList.add('hidden');
+                    if(mainIcon) mainIcon.classList.remove('hidden');
+                } else {
+                    btn.classList.add('locked-section');
+                    if(lockIcon) lockIcon.classList.remove('hidden');
+                    if(mainIcon) mainIcon.classList.add('hidden');
+                }
+            });
+        }
+        function openQuiz(sectionId) {
+            currentQuiz = sectionId;
+            const qd = quizzes[sectionId];
+            if(!qd) return;
+            document.getElementById('quiz-title').innerText = qd.title;
+            const container = document.getElementById('quiz-questions-container');
+            container.innerHTML = '';
+            qd.questions.forEach((q, idx) => {
+                let html = `<div class="bg-slate-50 p-4 rounded-xl border mb-4"><p class="font-bold mb-3">${idx+1}. ${q.q}</p><div class="space-y-2">`;
+                q.options.forEach((opt, oi) => {
+                    html += `<label class="flex items-center space-x-3 p-2 rounded-lg hover:bg-white cursor-pointer"><input type="radio" name="q${idx}" value="${oi}" class="form-radio text-sn"><span>${opt}</span></label>`;
+                });
+                html += `</div><div class="feedback-${idx} text-sm mt-2 hidden"></div></div>`;
+                container.innerHTML += html;
+            });
+            document.getElementById('quiz-submit-btn').classList.remove('hidden');
+            document.getElementById('quiz-result-container').classList.add('hidden');
+            document.getElementById('quiz-modal').classList.remove('hidden');
+        }
+        function closeQuiz() { document.getElementById('quiz-modal').classList.add('hidden'); }
+        function submitQuiz() {
+            const qd = quizzes[currentQuiz];
+            let score = 0;
+            for(let i=0; i<qd.questions.length; i++) {
+                const selected = document.querySelector(`input[name="q${i}"]:checked`);
+                const isCorrect = selected && parseInt(selected.value) === qd.questions[i].ans;
+                if(isCorrect) score++;
+                const fbDiv = document.querySelector(`.feedback-${i}`);
+                if(fbDiv) {
+                    fbDiv.classList.remove('hidden');
+                    const correctAns = qd.questions[i].options[qd.questions[i].ans];
+                    if(isCorrect) { fbDiv.innerHTML = `<span class="text-green-700"><i class="fa-regular fa-circle-check"></i> Correct!</span>`; fbDiv.parentElement?.classList.add('quiz-feedback-correct'); fbDiv.parentElement?.classList.remove('quiz-feedback-wrong'); }
+                    else { const selectedText = selected ? qd.questions[i].options[parseInt(selected.value)] : "No answer"; fbDiv.innerHTML = `<span class="text-red-700"><i class="fa-regular fa-circle-xmark"></i> Incorrect. Correct: ${correctAns}. Your answer: ${selectedText}</span>`; fbDiv.parentElement?.classList.add('quiz-feedback-wrong'); fbDiv.parentElement?.classList.remove('quiz-feedback-correct'); }
+                }
+            }
+            const percent = (score/qd.questions.length)*100;
+            const resultDiv = document.getElementById('quiz-result-container');
+            const btn = document.getElementById('quiz-submit-btn');
+            btn.classList.add('hidden');
+            resultDiv.classList.remove('hidden');
+            if(percent >= 75) {
+                if(currentQuiz === 'final_quiz') {
+                    resultDiv.innerHTML = `<div class="text-amber-500 text-6xl text-center">🏆</div><h3 class="text-2xl font-black text-center">Mastery Achieved!</h3><p class="text-center">Score ${score}/${qd.questions.length} (${percent}%)</p><p class="text-center text-green-700">You are now proficient in School Nursing based on the CHN White Book.</p><button onclick="closeQuiz()" class="mt-4 w-full bg-sn text-white py-2 rounded-lg">Close</button>`;
+                    return;
+                }
+                if(qd.next && !unlockedSections.includes(qd.next)) { unlockedSections.push(qd.next); if(qd.next === 'mnemonics') unlockedSections.push('final_quiz_sec'); updateSidebarUI(); }
+                resultDiv.innerHTML = `<div class="text-green-600 text-5xl text-center">✓</div><h3 class="text-2xl font-black text-center">Passed!</h3><p class="text-center">Score ${score}/${qd.questions.length} (${percent}%)</p><button onclick="closeQuiz(); showSection('${qd.next}')" class="mt-4 w-full bg-green-600 text-white py-2 rounded-lg">Unlock Next Section</button>`;
+            } else {
+                resultDiv.innerHTML = `<div class="text-red-500 text-5xl text-center">✗</div><h3 class="text-2xl font-black text-center">Failed</h3><p class="text-center">Score ${score}/${qd.questions.length} (${percent}%). Need 75%.</p><button onclick="openQuiz('${currentQuiz}')" class="mt-4 w-full bg-slate-600 text-white py-2 rounded-lg">Try Again</button>`;
+            }
+        }
+        function toggleRecallMode() {
+            const active = !document.body.classList.contains('recall-mode');
+            const toggle = document.getElementById('recall-toggle'), knob = document.getElementById('recall-knob');
+            if(active) { document.body.classList.add('recall-mode'); toggle.classList.add('bg-sn'); knob.classList.add('translate-x-6'); }
+            else { document.body.classList.remove('recall-mode'); toggle.classList.remove('bg-sn'); knob.classList.remove('translate-x-6'); }
+        }
+        function toggleMobileMenu() { const s=document.getElementById('sidebar'); if(s.classList.contains('hidden')) s.classList.remove('hidden'); else s.classList.add('hidden'); }
+        document.addEventListener('DOMContentLoaded', () => { updateSidebarUI(); document.querySelectorAll('.reveal-text').forEach(el => el.addEventListener('click', function(){ if(document.body.classList.contains('recall-mode')) this.classList.toggle('revealed'); })); });
+    </script>
+</body>
+</html>
